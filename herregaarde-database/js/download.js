@@ -28,7 +28,7 @@ console.log("error:", error);
     ].join("\n");
     // Download fil
     const blob = new Blob(
-        [csv],
+        ["\uFEFF", csv],
         { type: "text/csv;charset=utf-8;" }
     );
     const url = URL.createObjectURL(blob);
