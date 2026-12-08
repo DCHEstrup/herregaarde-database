@@ -3,6 +3,7 @@ import { getPerson,getHousehold,getPersonalHousehold, getLifeCourseOccurrences }
 const fields = [
     ["navn", "Navn"],
     ["herregaard", "Herregård"],
+    ["folketaelling_link", "Kilde"],
     ["folketaelling_aar", "Folketælling"],
     ["alder", "Alder"],
     ["koen", "Køn"],
@@ -102,7 +103,36 @@ if (
         </a>
     `;
 }
-        
+//----------------------------------
+// Link til original folketælling
+//----------------------------------
+
+else if (key === "folketaelling_link") {
+
+    th.textContent = label;
+
+    const url = String(data[key]).trim();
+
+    if (url.startsWith("https://")) {
+
+        const link = document.createElement("a");
+
+        link.className = "detail-estate-link";
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        link.title =
+            "Se den originale folketælling hos Rigsarkivet";
+
+        link.innerHTML = `
+            Se original folketælling
+            <span class="external-icon">↗</span>
+        `;
+
+        td.appendChild(link);
+    }
+}
         //----------------------------------
         // Arbejde som link
         //----------------------------------
